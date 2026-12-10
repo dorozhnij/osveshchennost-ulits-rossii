@@ -1255,13 +1255,26 @@ body.is-embedded #settlements {
   }
 
   .million-ranking__list li {
-    grid-template-columns: 1.5rem minmax(0, 1fr) 4.5rem;
-    gap: var(--space-sm);
+    grid-template-columns: 1.25rem minmax(7.25rem, 1.35fr) minmax(3rem, 0.85fr) 3.75rem;
+    gap: var(--space-xs);
+    min-height: 2.8rem;
   }
 
   .million-ranking__list i {
-    grid-column: 2 / -1;
-    margin-bottom: var(--space-xs);
+    grid-column: auto;
+    margin-bottom: 0;
+  }
+
+  .million-ranking__list span {
+    min-width: 0;
+    font-size: 0.94rem;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .million-ranking__list strong {
+    font-size: 0.9rem;
+    white-space: nowrap;
   }
 
   .topbar__inner {

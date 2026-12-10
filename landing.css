@@ -929,14 +929,16 @@ td.place-name {
 
   .site-header {
     min-height: 56px;
+    padding-inline: var(--space-md);
+  }
+
+  .wordmark {
+    font-size: clamp(0.95rem, 4.6vw, 1.1rem);
+    line-height: 1;
+    white-space: nowrap;
   }
 
   .site-nav {
-    gap: var(--space-md);
-  }
-
-  .site-nav a:first-child,
-  .site-nav a:last-child {
     display: none;
   }
 
