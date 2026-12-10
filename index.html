@@ -1654,7 +1654,8 @@ body {
         if (typeof maplibregl.AttributionControl === "function") {
           const customAttr = config.custom_attribution || '© LLMaps';
           map.addControl(new maplibregl.AttributionControl({
-            customAttribution: customAttr
+            customAttribution: customAttr,
+            compact: true
           }), "bottom-right");
         }
         if (useHash) enableMapHashSync(map);
