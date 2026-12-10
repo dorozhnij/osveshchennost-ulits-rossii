@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
-    <link href="landing.css?v=11" rel="stylesheet" />
+    <link href="landing.css?v=12" rel="stylesheet" />
 
     <link
       href="https://unpkg.com/maplibre-gl@5.16.0/dist/maplibre-gl.css"
@@ -2785,6 +2785,12 @@ body {
           MAP_CONFIG.embedded_sources,
           { hashSync: isHashPositionEnabled(MAP_CONFIG) }
         );
+        root.classList.remove("map-ready");
+        const revealInteractiveMap = function() {
+          root.classList.add("map-ready");
+        };
+        map.once("idle", revealInteractiveMap);
+        window.setTimeout(revealInteractiveMap, 10000);
         setupLandingMapScroll(map, root);
         setupGlobeIntro(map, MAP_CONFIG);
         window.llmaps_map = map;

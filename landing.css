@@ -29,6 +29,21 @@ body {
     linear-gradient(180deg, #070809 0%, #020303 100%);
 }
 
+#map-root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: url("./preview_russia.png") center 48% / min(78vw, 820px) auto no-repeat;
+  opacity: 0.82;
+  pointer-events: none;
+  transition: opacity 500ms ease;
+}
+
+#map-root.map-ready::before {
+  opacity: 0;
+}
+
 .map-scroll-exit {
   position: absolute;
   right: 50%;
