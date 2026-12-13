@@ -29,6 +29,12 @@ body {
     linear-gradient(180deg, #070809 0%, #020303 100%);
 }
 
+/* Nudge the globe down so more of its upper field sits behind the hero gap. */
+#map-root > .maplibregl-map {
+  top: 2.5vh;
+  height: 97.5% !important;
+}
+
 .map-scroll-exit {
   position: absolute;
   right: 50%;
@@ -45,7 +51,9 @@ body {
   font-size: var(--text-sm);
   font-weight: 600;
   opacity: 0.72;
-  pointer-events: none;
+  pointer-events: auto;
+  font-family: inherit;
+  cursor: pointer;
   transform: translateX(50%);
   transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
 }
@@ -54,6 +62,11 @@ body {
   color: var(--color-accent);
   font-size: var(--text-lg);
   line-height: 1;
+}
+
+.map-scroll-exit:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
 }
 
 #map-root.is-scroll-exit .map-scroll-exit {
@@ -87,6 +100,11 @@ body {
   left: var(--space-md) !important;
 }
 
+/* The map is controlled by wheel/trackpad and search; hide the zoom controls. */
+.maplibregl-map .maplibregl-ctrl-top-left {
+  display: none !important;
+}
+
 .maplibregl-map .maplibregl-popup-content {
   min-width: 11rem;
   padding: var(--space-lg);
@@ -96,6 +114,17 @@ body {
   box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 45%);
   color: var(--color-ink);
   font: 400 var(--text-md)/1.4 var(--font-body);
+}
+
+/* Opened settlement cards must sit above rings, points and map labels. */
+.maplibregl-map .maplibregl-popup {
+  z-index: 40 !important;
+}
+
+.maplibregl-map .maplibregl-popup-content,
+.maplibregl-map .maplibregl-popup-tip {
+  position: relative;
+  z-index: 41;
 }
 
 .settlement-popup {
@@ -262,7 +291,7 @@ body {
   width: 100%;
   height: 100svh;
   min-height: 640px;
-  padding: clamp(7.5rem, 13vh, 9.5rem) var(--gutter) var(--space-2xl);
+  padding: clamp(6.2rem, 10vh, 7.8rem) var(--gutter) var(--space-2xl);
   pointer-events: none;
   text-align: center;
 }
@@ -279,23 +308,23 @@ body {
 .hero-copy h1 {
   max-width: 16ch;
   color: var(--color-ink);
-  font-size: clamp(2rem, 4vw, 3.75rem);
+  font-size: clamp(1.9rem, 3.6vw, 3.35rem);
   line-height: 0.95;
   text-wrap: balance;
 }
 
 .hero-lead {
   max-width: 46ch;
-  margin-top: var(--space-lg);
+  margin-top: var(--space-md);
   color: var(--color-ink-2);
-  font-size: var(--text-lead);
+  font-size: clamp(.9rem, 1.45vw, 1.15rem);
   line-height: 1.4;
 }
 
 .hero-search {
   position: relative;
-  width: min(21rem, 100%);
-  margin-top: var(--space-xl);
+  width: min(17rem, 100%);
+  margin-top: var(--space-md);
   pointer-events: auto;
   text-align: left;
 }
@@ -312,7 +341,7 @@ body {
 
 .hero-search input,
 .hero-search__field button {
-  min-height: 3rem;
+  min-height: 2.65rem;
   border: 0;
   font: inherit;
 }
@@ -330,7 +359,7 @@ body {
 }
 
 .hero-search button {
-  padding-inline: var(--space-xl);
+  padding-inline: var(--space-lg);
   border: var(--rule-hair) solid var(--color-map-rule);
   border-radius: 999px;
   background: var(--color-paper-3);
@@ -357,9 +386,10 @@ body {
   z-index: var(--z-dropdown);
   max-height: 19rem;
   margin: 0;
-  padding: var(--space-xs);
+  padding: var(--space-2xs) 0;
+  overflow-x: hidden;
   overflow-y: auto;
-  border: var(--rule-hair) solid var(--color-map-rule);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--color-map-plate);
   box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 48%);
@@ -372,9 +402,11 @@ body {
   justify-content: space-between;
   width: 100%;
   min-height: auto;
-  gap: var(--space-lg);
-  padding: var(--space-sm) var(--space-md);
-  border-radius: var(--radius-card);
+  gap: var(--space-sm);
+  min-width: 0;
+  padding: .4rem var(--space-md);
+  border: 0;
+  border-radius: 0;
   background: transparent;
   color: var(--color-ink);
   text-align: left;
@@ -387,6 +419,9 @@ body {
 }
 
 .hero-search__suggestions small {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--color-muted);
   white-space: nowrap;
 }
@@ -922,22 +957,36 @@ td.place-name {
 }
 
 @media (max-width: 40rem) {
+  #map-root {
+    overflow: hidden;
+  }
+
+  #map-root > .maplibregl-map {
+    top: 2vh;
+    height: 98% !important;
+    transform: scale(.94);
+    transform-origin: 50% 30%;
+  }
   #map-root,
   .hero-copy {
     min-height: 680px;
   }
 
   .site-header {
-    min-height: 56px;
+    min-height: 48px;
+    padding-inline: var(--space-md);
+  }
+
+  .wordmark {
+    max-width: none;
+    overflow: visible;
+    white-space: nowrap;
+    font-size: 1.05rem;
+    letter-spacing: -0.035em;
   }
 
   .site-nav {
-    gap: var(--space-md);
-  }
-
-  .site-nav a:first-child,
-  .site-nav a:last-child {
-    display: none;
+    display: none !important;
   }
 
   .maplibregl-ctrl-top-left {
@@ -948,7 +997,7 @@ td.place-name {
   }
 
   .hero-copy {
-    padding: calc(var(--space-3xl) + var(--space-sm)) var(--space-lg) var(--space-xl);
+    padding: 5.1rem var(--space-lg) var(--space-xl);
   }
 
   .hero-copy::before {
@@ -957,11 +1006,18 @@ td.place-name {
 
   .hero-copy h1 {
     max-width: 12ch;
-    font-size: clamp(2rem, 7.5vw, 2.4rem);
+    font-size: clamp(1.8rem, 7vw, 2.15rem);
   }
 
   .hero-lead {
     max-width: 32ch;
+    margin-top: var(--space-sm);
+    font-size: .88rem;
+  }
+
+  .hero-search {
+    width: min(15.5rem, 100%);
+    margin-top: var(--space-sm);
   }
 
   .map-key,

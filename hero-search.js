@@ -64,7 +64,16 @@
     const map = window.llmaps_map;
     if (map && row.coordinates) {
       if (typeof map.stop === "function") map.stop();
-      map.flyTo({ center: row.coordinates, zoom: 8, duration: 1700, essential: true });
+      // Keep the selected point in the visual gap below the search field and
+      // above the research link instead of placing it under the hero copy.
+      const verticalOffset = Math.min(120, Math.max(56, window.innerHeight * 0.1));
+      map.flyTo({
+        center: row.coordinates,
+        zoom: 8,
+        offset: [0, verticalOffset],
+        duration: 1700,
+        essential: true,
+      });
     }
   };
 

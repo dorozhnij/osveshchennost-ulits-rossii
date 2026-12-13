@@ -218,6 +218,13 @@ main > section + section::after {
   color: var(--color-ink-2);
 }
 
+.million-ranking__subtitle {
+  align-self: end;
+  padding-bottom: .2rem;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
 .million-ranking__analysis {
   max-width: 62rem;
   margin-block-start: var(--space-2xl);
@@ -1256,12 +1263,22 @@ body.is-embedded #settlements {
 
   .million-ranking__list li {
     grid-template-columns: 1.5rem minmax(0, 1fr) 4.5rem;
-    gap: var(--space-sm);
+    gap: .35rem var(--space-sm);
+    min-height: 2.15rem;
   }
 
   .million-ranking__list i {
-    grid-column: 2 / -1;
-    margin-bottom: var(--space-xs);
+    grid-column: 2;
+    grid-row: 2;
+    width: calc(100% - .5rem);
+    margin-bottom: .15rem;
+  }
+
+  .million-ranking__list strong {
+    grid-column: 3;
+    grid-row: 2;
+    align-self: center;
+    white-space: nowrap;
   }
 
   .topbar__inner {
