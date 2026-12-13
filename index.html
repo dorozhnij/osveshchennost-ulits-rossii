@@ -2,45 +2,22 @@
 <!DOCTYPE html>
 <html lang="ru-RU">
   <head>
+<style id="compact-map-attribution">
+.maplibregl-ctrl-attrib.maplibregl-compact { max-width: 34px; min-height: 34px; background: transparent; }
+.maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button { width: 30px; height: 30px; border-radius: 50%; background-color: rgba(15,16,17,.92); box-shadow: 0 2px 12px rgba(0,0,0,.35); }
+.maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-inner,
+.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-inner { display: none !important; }
+.maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-ctrl-attrib-show { max-width: min(94vw,680px); background: rgba(15,16,17,.94); }
+.maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-ctrl-attrib-show .maplibregl-ctrl-attrib-inner { display: block !important; padding: 8px 10px; color: #eee; }
+</style>
     <meta charset="utf-8" />
-    <title>Освещённость улиц России — 62 420 населённых пунктов | Урбаника</title>
+    <title>Освещённость улиц населённых пунктов России</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Интерактивное исследование освещённости улиц в 62 420 населённых пунктах России. Карта, рейтинги городов и регионов, данные Росстата и ЕМИСС за 2025 год." />
-    <meta name="robots" content="index,follow,max-image-preview:large" />
-    <link rel="canonical" href="https://urbanica-ranking.ru/research/osveshchennost-ulits-rossii/" />
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Урбаника" />
-    <meta property="og:locale" content="ru_RU" />
-    <meta property="og:title" content="Освещённость улиц России — 62 420 населённых пунктов" />
-    <meta property="og:description" content="Карта и исследование освещённости улиц российских населённых пунктов по данным Росстата и ЕМИСС." />
-    <meta property="og:url" content="https://urbanica-ranking.ru/research/osveshchennost-ulits-rossii/" />
-    <meta property="og:image" content="https://urbanica-ranking.ru/research/osveshchennost-ulits-rossii/preview_russia.png" />
-    <meta property="og:image:alt" content="Карта освещённости улиц России" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Освещённость улиц России — 62 420 населённых пунктов" />
-    <meta name="twitter:description" content="Карта и исследование освещённости улиц российских населённых пунктов." />
-    <meta name="twitter:image" content="https://urbanica-ranking.ru/research/osveshchennost-ulits-rossii/preview_russia.png" />
-    <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"WebPage","name":"Освещённость улиц России — 62 420 населённых пунктов","description":"Интерактивное исследование освещённости улиц в российских населённых пунктах по данным Росстата и ЕМИСС за 2025 год.","url":"https://urbanica-ranking.ru/research/osveshchennost-ulits-rossii/","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"Урбаника","url":"https://urbanica-ranking.ru/"},"about":{"@type":"Dataset","name":"Освещённость улиц населённых пунктов России","temporalCoverage":"2025","spatialCoverage":{"@type":"Country","name":"Россия"},"publisher":{"@type":"Organization","name":"ИТП «Урбаника»","url":"https://www.urbanica.spb.ru/"}}}
-    </script>
+    <meta name="description" content="Интерактивное исследование освещённости улиц в 62 420 населённых пунктах России." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
-    <link href="landing.css?v=16" rel="stylesheet" />
-
-    <!-- Yandex.Metrika counter -->
-    <script type="text/javascript">
-       (function(m,e,t,r,i,k,a){
-           m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-           m[i].l=1*new Date();
-           for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-           k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-       })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115055868', 'ym');
-
-       ym(115055868, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-    </script>
-    <noscript><div><img src="https://mc.yandex.ru/watch/115055868" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-    <!-- /Yandex.Metrika counter -->
+    <link href="landing.css?v=15" rel="stylesheet" />
 
     <link
       href="https://unpkg.com/maplibre-gl@5.16.0/dist/maplibre-gl.css"
@@ -903,10 +880,18 @@ body {
         <section class="hero-copy" aria-labelledby="hero-title">
           <h1 id="hero-title">Освещённость улиц России</h1>
           <p class="hero-lead">Процент освещённых улиц по населённым пунктам, 2025 год. Площадь круга — численность населения</p>
+          <form class="hero-search" id="hero-settlement-search" role="search">
+            <div class="hero-search__field">
+              <input id="hero-settlement-query" type="search" aria-label="Введите название населённого пункта" placeholder="Введите название населённого пункта" autocomplete="off" disabled>
+              <button type="submit" aria-label="Найти населённый пункт">Найти</button>
+            </div>
+            <ul class="hero-search__suggestions" id="hero-settlement-suggestions" hidden></ul>
+            <p class="hero-search__status" id="hero-settlement-status" aria-live="polite" hidden></p>
+          </form>
         </section>
 
         <section class="canvas-section" id="canvas" aria-label="Исследование освещённости">
-          <iframe class="research-canvas" src="research.html?embed=1&amp;v=seo-1" title="Исследование освещённости российских населённых пунктов" loading="eager"></iframe>
+          <iframe class="research-canvas" src="research.html?embed=1&amp;v=mobile-compact" title="Исследование освещённости российских населённых пунктов" loading="eager"></iframe>
         </section>
 
         <main id="main-content">
@@ -917,10 +902,10 @@ body {
                 <p class="lead">По длине уличной сети освещено 67.1% исследованных улиц.</p>
               </div>
               <dl class="stats">
-                <div><dt>Населённых пунктов</dt><dd>80 246</dd></div>
-                <div><dt>Уличная сеть</dt><dd>685.3<span> тыс. км</span></dd></div>
-                <div><dt>Освещено</dt><dd>459.7<span> тыс. км</span></dd></div>
-                <div><dt>Полная освещённость</dt><dd>34 965<span> НП</span></dd></div>
+                <div><dt>Населённых пунктов</dt><dd>62 420</dd></div>
+                <div><dt>Уличная сеть</dt><dd>652.8<span> тыс. км</span></dd></div>
+                <div><dt>Освещено</dt><dd>438.3<span> тыс. км</span></dd></div>
+                <div><dt>Полная освещённость</dt><dd>26 246<span> НП</span></dd></div>
               </dl>
             </div>
           </section>
@@ -933,25 +918,25 @@ body {
               </div>
               <div class="bar-chart" role="img" aria-label="Средняя освещённость по группам численности населения">
                 <div class="bar-row">
-          <div class="bar-label"><span>100 тыс. и больше</span><strong>78.1%</strong></div>
-          <div class="bar-track"><span style="--bar-value: 78.1%"></span></div>
-          <small>166 населённых пунктов</small>
+          <div class="bar-label"><span>100 тыс. и больше</span><strong>79.2%</strong></div>
+          <div class="bar-track"><span style="--bar-value: 79.2%"></span></div>
+          <small>167 населённых пунктов</small>
         </div><div class="bar-row">
-          <div class="bar-label"><span>от 50 до 100 тыс.</span><strong>73.1%</strong></div>
-          <div class="bar-track"><span style="--bar-value: 73.1%"></span></div>
-          <small>132 населённых пунктов</small>
+          <div class="bar-label"><span>от 50 до 100 тыс.</span><strong>72.9%</strong></div>
+          <div class="bar-track"><span style="--bar-value: 72.9%"></span></div>
+          <small>136 населённых пунктов</small>
         </div><div class="bar-row">
-          <div class="bar-label"><span>от 10 до 50 тыс.</span><strong>68.3%</strong></div>
-          <div class="bar-track"><span style="--bar-value: 68.3%"></span></div>
-          <small>818 населённых пунктов</small>
+          <div class="bar-label"><span>от 10 до 50 тыс.</span><strong>68.0%</strong></div>
+          <div class="bar-track"><span style="--bar-value: 68.0%"></span></div>
+          <small>924 населённых пунктов</small>
         </div><div class="bar-row">
-          <div class="bar-label"><span>от 1 до 10 тыс.</span><strong>62.8%</strong></div>
-          <div class="bar-track"><span style="--bar-value: 62.8%"></span></div>
-          <small>6 790 населённых пунктов</small>
+          <div class="bar-label"><span>от 1 до 10 тыс.</span><strong>61.8%</strong></div>
+          <div class="bar-track"><span style="--bar-value: 61.8%"></span></div>
+          <small>7 231 населённых пунктов</small>
         </div><div class="bar-row">
-          <div class="bar-label"><span>меньше 1 тыс.</span><strong>64.9%</strong></div>
-          <div class="bar-track"><span style="--bar-value: 64.9%"></span></div>
-          <small>72 340 населённых пунктов</small>
+          <div class="bar-label"><span>меньше 1 тыс.</span><strong>64.8%</strong></div>
+          <div class="bar-track"><span style="--bar-value: 64.8%"></span></div>
+          <small>53 962 населённых пунктов</small>
         </div>
               </div>
             </div>
@@ -965,39 +950,9 @@ body {
                 <div><h3>Медиана выше среднего</h3><p>Половина населённых пунктов имеет показатель не ниже 87,5%. Длинные сети с низкой освещённостью снижают средневзвешенный результат до 67.1%.</p></div>
               </article>
               <article>
-                <p class="finding-number">34 965</p>
+                <p class="finding-number">26 246</p>
                 <div><h3>Много одинаковых лидеров</h3><p>Столько населённых пунктов имеют 100%. Поэтому рейтинг по умолчанию показывает города от 100 тысяч жителей.</p></div>
               </article>
-            </div>
-            <div class="container trend-finding" aria-labelledby="trend-finding-title">
-              <div class="trend-finding__copy">
-                <p class="finding-number">+2,61 п. п.</p>
-                <div>
-                  <p class="trend-finding__eyebrow">Пятый вывод</p>
-                  <h3 id="trend-finding-title">Доля освещённых улиц растёт</h3>
-                  <p>В одних и тех же 81 регионах доля освещённой уличной сети выросла с 71,05% в 2020 году до 73,66% в 2025-м. Рост постепенный: за пять лет освещённой стала ещё примерно каждая сороковая часть уличной сети.</p>
-                </div>
-              </div>
-              <figure class="trend-finding__chart" aria-labelledby="regional-trend-title">
-                <figcaption id="regional-trend-title">Доля освещённой уличной сети по регионам, 2020–2025 годы</figcaption>
-                <svg viewBox="0 0 820 330" role="img" aria-label="Доля освещённых улиц выросла с 71,05 процента в 2020 году до 73,66 процента в 2025 году">
-                  <g class="trend-grid" aria-hidden="true">
-                    <line x1="62" y1="34" x2="792" y2="34"></line>
-                    <line x1="62" y1="93" x2="792" y2="93"></line>
-                    <line x1="62" y1="151" x2="792" y2="151"></line>
-                    <line x1="62" y1="210" x2="792" y2="210"></line>
-                    <line x1="62" y1="268" x2="792" y2="268"></line>
-                  </g>
-                  <g class="trend-axis" aria-hidden="true">
-                    <text x="52" y="38" text-anchor="end">75%</text><text x="52" y="97" text-anchor="end">74%</text><text x="52" y="155" text-anchor="end">73%</text><text x="52" y="214" text-anchor="end">72%</text><text x="52" y="272" text-anchor="end">71%</text>
-                    <text x="62" y="292">2020</text><text x="208" y="292" text-anchor="middle">2021</text><text x="354" y="292" text-anchor="middle">2022</text><text x="500" y="292" text-anchor="middle">2023</text><text x="646" y="292" text-anchor="middle">2024</text><text x="792" y="292" text-anchor="end">2025</text>
-                  </g>
-                  <polyline class="trend-line" points="62,264.9 208,256.1 354,216.0 500,145.3 646,120.7 792,111.3"></polyline>
-                  <g class="trend-points"><circle cx="62" cy="264.9" r="4"></circle><circle cx="208" cy="256.1" r="4"></circle><circle cx="354" cy="216" r="4"></circle><circle cx="500" cy="145.3" r="4"></circle><circle cx="646" cy="120.7" r="4"></circle><circle cx="792" cy="111.3" r="4"></circle></g>
-                  <g class="trend-values" aria-hidden="true"><text x="62" y="249">71,05%</text><text x="792" y="96" text-anchor="end">73,66%</text></g>
-                </svg>
-                <p>Источник: Росстат, 81 региона с непрерывными значениями за 2020–2025 годы.</p>
-              </figure>
             </div>
           </section>
 
@@ -1042,7 +997,7 @@ body {
               <h2 id="method-title">Как читать исследование</h2>
               <div class="method-copy">
                 <p>Показатель равен отношению длины освещённых улиц к общей длине уличной сети. Общий результат и группы населения взвешены по длине улиц.</p>
-                <p>В таблицу вошли 1 116 населённых пунктов от 10 тысяч жителей. Карта показывает все записи с координатами и известным показателем освещённости.</p>
+                <p>В таблицу вошли 1 227 населённых пунктов от 10 тысяч жителей. Карта показывает все записи с координатами и известным показателем освещённости.</p>
                 <p>Сравнение описывает данные, но не объясняет причины различий. Регион, климат, плотность застройки и качество исходных реестров требуют отдельного анализа.</p>
               </div>
             </div>
@@ -1088,48 +1043,9 @@ body {
 })();
 </script>
     <script id="llmaps-config" type="application/json">
-      {"title": "\u041e\u0441\u0432\u0435\u0449\u0451\u043d\u043d\u043e\u0441\u0442\u044c \u0443\u043b\u0438\u0446 \u043d\u0430\u0441\u0435\u043b\u0451\u043d\u043d\u044b\u0445 \u043f\u0443\u043d\u043a\u0442\u043e\u0432 \u0420\u043e\u0441\u0441\u0438\u0438", "center": [90.0, 60.0], "zoom": 1.2, "tiles": {"id": "osm", "name": "OpenStreetMap", "url_template": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", "subdomains": ["a", "b", "c"], "attribution": "\u00a9 OpenStreetMap contributors | \u00a9 <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">OpenStreetMap</a> \u00a9 <a href=\"https://openfreemap.org/\" target=\"_blank\">OpenFreeMap</a> | \u041d\u041f, \u043a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442\u044b \u0438 \u043d\u0430\u0441\u0435\u043b\u0435\u043d\u0438\u0435: \u0412\u041f\u041d-2020 | <a href=\"https://github.com/greadr71/LLMaps\" target=\"_blank\">LLMaps</a>"}, "layers": [{"id": "settlements-glow-0", "type": "circle", "source": "settlements", "visible": true, "metadata": {}, "minzoom": 0, "maxzoom": 3.2, "filter": ["any", [">=", ["to-number", ["get", "pop"]], 100000], ["<=", ["to-number", ["get", "pop"]], 0]], "paint": {"circle-radius": ["interpolate", ["linear"], ["zoom"], 2, ["*", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 1278.1216686998152, 23.25510696599781], 0.75], 6, ["*", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 1278.1216686998152, 23.25510696599781], 1.05], 7, ["*", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 1278.1216686998152, 23.25510696599781], 1.15]], "circle-color": ["interpolate", ["linear"], ["coalesce", ["get", "light_pct"], 0], 0, "#1a1400", 25, "#5c4800", 50, "#a88700", 75, "#e0b308", 100, "#ffcc08"], "circle-opacity": ["interpolate", ["linear"], ["zoom"], 2, 0.78, 6, 0.62, 7, 0.5], "circle-stroke-width": 0, "circle-stroke-color": "#000000", "circle-stroke-opacity": 1.0}, "source-layer": "settlements"}, {"id": "settlements-hit-0", "type": "circle", "source": "settlements", "visible": true, "metadata": {}, "minzoom": 0, "maxzoom": 3.2, "filter": ["any", [">=", ["to-number", ["get", "pop"]], 100000], ["<=", ["to-number", ["get", "pop"]], 0]], "paint": {"circle-radius": ["+", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 1278.1216686998152, 23.25510696599781], 6], "circle-color": "#ffffff", "circle-opacity": 0.015, "circle-stroke-width": 0, "circle-stroke-color": "#000000", "circle-stroke-opacity": 1.0}, "source-layer": "settlements"}, {"id": "settlements-glow-1", "type": "circle", "source": "settlements", "visible": true, "metadata": {}, "minzoom": 3.2, "maxzoom": 4.5, "filter": ["any", [">=", ["to-number", ["get", "pop"]], 50000], ["<=", ["to-number", ["get", "pop"]], 0]], "paint": {"circle-radius": ["interpolate", ["linear"], ["zoom"], 2, ["*", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 1278.1216686998152, 23.25510696599781], 0.75], 6, ["*", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 1278.1216686998152, 23.25510696599781], 1.05], 7, ["*", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 1278.1216686998152, 23.25510696599781], 1.15]], "circle-color": ["interpolate", ["linear"], ["coalesce", ["get", "light_pct"], 0], 0, "#1a1400", 25, "#5c4800", 50, "#a88700", 75, "#e0b308", 100, "#ffcc08"], "circle-opacity": ["interpolate", ["linear"], ["zoom"], 2, 0.78, 6, 0.62, 7, 0.5], "circle-stroke-width": 0, "circle-stroke-color": "#000000", "circle-stroke-opacity": 1.0}, "source-layer": "settlements"}, {"id": "settlements-hit-1", "type": "circle", "source": "settlements", "visible": true, "metadata": {}, "minzoom": 3.2, "maxzoom": 4.5, "filter": ["any", [">=", ["to-number", ["get", "pop"]], 50000], ["<=", ["to-number", ["get", "pop"]], 0]], "paint": {"circle-radius": ["+", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 1278.1216686998152, 23.25510696599781], 6], "circle-color": "#ffffff", "circle-opacity": 0.015, "circle-stroke-width": 0, "circle-stroke-color": "#000000", "circle-stroke-opacity": 1.0}, "source-layer": "settlements"}, {"id": "settlements-glow-2", "type": "circle", "source": "settlements", "visible": true, "metadata": {}, "minzoom": 4.5, "maxzoom": 7.2, "filter": ["any", [">=", ["to-number", ["get", "pop"]], 20000], ["<=", ["to-number", ["get", "pop"]], 0]], "paint": {"circle-radius": ["interpolate", ["linear"], ["zoom"], 2, ["*", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 1278.1216686998152, 23.25510696599781], 0.75], 6, ["*", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 1278.1216686998152, 23.25510696599781], 1.05], 7, ["*", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 1278.1216686998152, 23.25510696599781], 1.15]], "circle-color": ["interpolate", ["linear"], ["coalesce", ["get", "light_pct"], 0], 0, "#1a1400", 25, "#5c4800", 50, "#a88700", 75, "#e0b308", 100, "#ffcc08"], "circle-opacity": ["interpolate", ["linear"], ["zoom"], 2, 0.78, 6, 0.62, 7, 0.5], "circle-stroke-width": 0, "circle-stroke-color": "#000000", "circle-stroke-opacity": 1.0}, "source-layer": "settlements"}, {"id": "settlements-hit-2", "type": "circle", "source": "settlements", "visible": true, "metadata": {}, "minzoom": 4.5, "maxzoom": 7.8, "filter": ["any", [">=", ["to-number", ["get", "pop"]], 20000], ["<=", ["to-number", ["get", "pop"]], 0]], "paint": {"circle-radius": ["+", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 1278.1216686998152, 23.25510696599781], 6], "circle-color": "#ffffff", "circle-opacity": 0.015, "circle-stroke-width": 0, "circle-stroke-color": "#000000", "circle-stroke-opacity": 1.0}, "source-layer": "settlements"}, {"id": "settlements-hit-3", "type": "circle", "source": "settlements", "visible": true, "metadata": {}, "minzoom": 7.8, "maxzoom": 8.8, "filter": ["any", [">=", ["to-number", ["get", "pop"]], 5000], ["<=", ["to-number", ["get", "pop"]], 0]], "paint": {"circle-radius": ["+", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 1278.1216686998152, 23.25510696599781], 6], "circle-color": "#ffffff", "circle-opacity": 0.015, "circle-stroke-width": 0, "circle-stroke-color": "#000000", "circle-stroke-opacity": 1.0}, "source-layer": "settlements"}, {"id": "settlements-hit-4", "type": "circle", "source": "settlements", "visible": true, "metadata": {}, "minzoom": 8.8, "maxzoom": 10.0, "filter": ["any", [">=", ["to-number", ["get", "pop"]], 1000], ["<=", ["to-number", ["get", "pop"]], 0]], "paint": {"circle-radius": ["+", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 1278.1216686998152, 23.25510696599781], 6], "circle-color": "#ffffff", "circle-opacity": 0.015, "circle-stroke-width": 0, "circle-stroke-color": "#000000", "circle-stroke-opacity": 1.0}, "source-layer": "settlements"}, {"id": "settlements-hit-5", "type": "circle", "source": "settlements", "visible": true, "metadata": {}, "minzoom": 10.0, "maxzoom": 11.0, "filter": ["any", [">=", ["to-number", ["get", "pop"]], 500], ["<=", ["to-number", ["get", "pop"]], 0]], "paint": {"circle-radius": ["+", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 1278.1216686998152, 23.25510696599781], 6], "circle-color": "#ffffff", "circle-opacity": 0.015, "circle-stroke-width": 0, "circle-stroke-color": "#000000", "circle-stroke-opacity": 1.0}, "source-layer": "settlements"}, {"id": "settlements-hit-6", "type": "circle", "source": "settlements", "visible": true, "metadata": {}, "minzoom": 11.0, "maxzoom": 12.5, "filter": ["any", [">=", ["to-number", ["get", "pop"]], 100], ["<=", ["to-number", ["get", "pop"]], 0]], "paint": {"circle-radius": ["+", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 1278.1216686998152, 23.25510696599781], 6], "circle-color": "#ffffff", "circle-opacity": 0.015, "circle-stroke-width": 0, "circle-stroke-color": "#000000", "circle-stroke-opacity": 1.0}, "source-layer": "settlements"}, {"id": "settlements-hit-7", "type": "circle", "source": "settlements", "visible": true, "metadata": {}, "minzoom": 12.5, "filter": ["any", [">=", ["to-number", ["get", "pop"]], 0], ["<=", ["to-number", ["get", "pop"]], 0]], "paint": {"circle-radius": ["+", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 1278.1216686998152, 23.25510696599781], 6], "circle-color": "#ffffff", "circle-opacity": 0.015, "circle-stroke-width": 0, "circle-stroke-color": "#000000", "circle-stroke-opacity": 1.0}, "source-layer": "settlements"}], "locale": "ru-RU", "hash_position": true, "style_url": "https://tiles.openfreemap.org/styles/dark", "custom_attribution": "\u00a9 <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">OpenStreetMap</a> \u00a9 <a href=\"https://openfreemap.org/\" target=\"_blank\">OpenFreeMap</a> | \u041d\u041f, \u043a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442\u044b \u0438 \u043d\u0430\u0441\u0435\u043b\u0435\u043d\u0438\u0435: \u0412\u041f\u041d-2020 | <a href=\"https://github.com/greadr71/LLMaps\" target=\"_blank\">LLMaps</a>", "components": [{"type": "popup", "fields": ["name", "light_pct"], "field_labels": {"name": "\u041d\u0430\u0441\u0435\u043b\u0451\u043d\u043d\u044b\u0439 \u043f\u0443\u043d\u043a\u0442", "light_pct": "\u041e\u0441\u0432\u0435\u0449\u0451\u043d\u043d\u043e\u0441\u0442\u044c, %"}, "template": null, "fields_by_layer": {}, "trigger": "click"}, {"type": "controls", "zoom": true, "scale": true, "fullscreen": true, "hash": true}], "embedded": true, "use_compression": true, "lazy_init": false, "max_active_maps": 8, "map_instance_count": 1, "sources": {"settlements": {"id": "settlements", "type": "vector", "promoteId": "oktmo", "tiles": ["pmtiles://data/settlements.pmtiles"]}}, "visibility_optimization_source_ids": [], "embedded_sources": {}}
+      {"title": "Освещённость улиц населённых пунктов России", "center": [90.0, 60.0], "zoom": 1.2, "tiles": {"id": "osm", "name": "OpenStreetMap", "url_template": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", "subdomains": ["a", "b", "c"], "attribution": "© OpenStreetMap contributors | © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">OpenStreetMap</a> © <a href=\"https://openfreemap.org/\" target=\"_blank\">OpenFreeMap</a> | <a href=\"https://github.com/greadr71/LLMaps\" target=\"_blank\">LLMaps</a>"}, "layers": [{"id": "settlements-glow-0", "type": "circle", "source": "settlements", "visible": true, "metadata": {}, "minzoom": 0, "maxzoom": 3.2, "filter": [">=", ["to-number", ["get", "pop"]], 100000], "paint": {"circle-radius": ["interpolate", ["linear"], ["zoom"], 2, ["*", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 3463.9650691079437, 23.25510696599781], 0.75], 6, ["*", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 3463.9650691079437, 23.25510696599781], 1.05], 7, ["*", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 3463.9650691079437, 23.25510696599781], 1.15]], "circle-color": ["interpolate", ["linear"], ["coalesce", ["get", "light_pct"], 0], 0, "#1a1400", 25, "#5c4800", 50, "#a88700", 75, "#e0b308", 100, "#ffcc08"], "circle-opacity": ["interpolate", ["linear"], ["zoom"], 2, 0.78, 6, 0.62, 7, 0.5], "circle-stroke-width": 0, "circle-stroke-color": "#000000", "circle-stroke-opacity": 1.0}, "source-layer": "settlements"}, {"id": "settlements-hit-0", "type": "circle", "source": "settlements", "visible": true, "metadata": {}, "minzoom": 0, "maxzoom": 3.2, "filter": [">=", ["to-number", ["get", "pop"]], 100000], "paint": {"circle-radius": ["+", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 3463.9650691079437, 23.25510696599781], 6], "circle-color": "#ffffff", "circle-opacity": 0.015, "circle-stroke-width": 0, "circle-stroke-color": "#000000", "circle-stroke-opacity": 1.0}, "source-layer": "settlements"}, {"id": "settlements-glow-1", "type": "circle", "source": "settlements", "visible": true, "metadata": {}, "minzoom": 3.2, "maxzoom": 4.5, "filter": [">=", ["to-number", ["get", "pop"]], 50000], "paint": {"circle-radius": ["interpolate", ["linear"], ["zoom"], 2, ["*", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 3463.9650691079437, 23.25510696599781], 0.75], 6, ["*", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 3463.9650691079437, 23.25510696599781], 1.05], 7, ["*", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 3463.9650691079437, 23.25510696599781], 1.15]], "circle-color": ["interpolate", ["linear"], ["coalesce", ["get", "light_pct"], 0], 0, "#1a1400", 25, "#5c4800", 50, "#a88700", 75, "#e0b308", 100, "#ffcc08"], "circle-opacity": ["interpolate", ["linear"], ["zoom"], 2, 0.78, 6, 0.62, 7, 0.5], "circle-stroke-width": 0, "circle-stroke-color": "#000000", "circle-stroke-opacity": 1.0}, "source-layer": "settlements"}, {"id": "settlements-hit-1", "type": "circle", "source": "settlements", "visible": true, "metadata": {}, "minzoom": 3.2, "maxzoom": 4.5, "filter": [">=", ["to-number", ["get", "pop"]], 50000], "paint": {"circle-radius": ["+", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 3463.9650691079437, 23.25510696599781], 6], "circle-color": "#ffffff", "circle-opacity": 0.015, "circle-stroke-width": 0, "circle-stroke-color": "#000000", "circle-stroke-opacity": 1.0}, "source-layer": "settlements"}, {"id": "settlements-glow-2", "type": "circle", "source": "settlements", "visible": true, "metadata": {}, "minzoom": 4.5, "maxzoom": 7.2, "filter": [">=", ["to-number", ["get", "pop"]], 20000], "paint": {"circle-radius": ["interpolate", ["linear"], ["zoom"], 2, ["*", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 3463.9650691079437, 23.25510696599781], 0.75], 6, ["*", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 3463.9650691079437, 23.25510696599781], 1.05], 7, ["*", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 3463.9650691079437, 23.25510696599781], 1.15]], "circle-color": ["interpolate", ["linear"], ["coalesce", ["get", "light_pct"], 0], 0, "#1a1400", 25, "#5c4800", 50, "#a88700", 75, "#e0b308", 100, "#ffcc08"], "circle-opacity": ["interpolate", ["linear"], ["zoom"], 2, 0.78, 6, 0.62, 7, 0.5], "circle-stroke-width": 0, "circle-stroke-color": "#000000", "circle-stroke-opacity": 1.0}, "source-layer": "settlements"}, {"id": "settlements-hit-2", "type": "circle", "source": "settlements", "visible": true, "metadata": {}, "minzoom": 4.5, "maxzoom": 7.8, "filter": [">=", ["to-number", ["get", "pop"]], 20000], "paint": {"circle-radius": ["+", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 3463.9650691079437, 23.25510696599781], 6], "circle-color": "#ffffff", "circle-opacity": 0.015, "circle-stroke-width": 0, "circle-stroke-color": "#000000", "circle-stroke-opacity": 1.0}, "source-layer": "settlements"}, {"id": "settlements-hit-3", "type": "circle", "source": "settlements", "visible": true, "metadata": {}, "minzoom": 7.8, "maxzoom": 8.8, "filter": [">=", ["to-number", ["get", "pop"]], 5000], "paint": {"circle-radius": ["+", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 3463.9650691079437, 23.25510696599781], 6], "circle-color": "#ffffff", "circle-opacity": 0.015, "circle-stroke-width": 0, "circle-stroke-color": "#000000", "circle-stroke-opacity": 1.0}, "source-layer": "settlements"}, {"id": "settlements-hit-4", "type": "circle", "source": "settlements", "visible": true, "metadata": {}, "minzoom": 8.8, "maxzoom": 10.0, "filter": [">=", ["to-number", ["get", "pop"]], 1000], "paint": {"circle-radius": ["+", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 3463.9650691079437, 23.25510696599781], 6], "circle-color": "#ffffff", "circle-opacity": 0.015, "circle-stroke-width": 0, "circle-stroke-color": "#000000", "circle-stroke-opacity": 1.0}, "source-layer": "settlements"}, {"id": "settlements-hit-5", "type": "circle", "source": "settlements", "visible": true, "metadata": {}, "minzoom": 10.0, "maxzoom": 11.0, "filter": [">=", ["to-number", ["get", "pop"]], 500], "paint": {"circle-radius": ["+", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 3463.9650691079437, 23.25510696599781], 6], "circle-color": "#ffffff", "circle-opacity": 0.015, "circle-stroke-width": 0, "circle-stroke-color": "#000000", "circle-stroke-opacity": 1.0}, "source-layer": "settlements"}, {"id": "settlements-hit-6", "type": "circle", "source": "settlements", "visible": true, "metadata": {}, "minzoom": 11.0, "maxzoom": 12.5, "filter": [">=", ["to-number", ["get", "pop"]], 100], "paint": {"circle-radius": ["+", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 3463.9650691079437, 23.25510696599781], 6], "circle-color": "#ffffff", "circle-opacity": 0.015, "circle-stroke-width": 0, "circle-stroke-color": "#000000", "circle-stroke-opacity": 1.0}, "source-layer": "settlements"}, {"id": "settlements-hit-7", "type": "circle", "source": "settlements", "visible": true, "metadata": {}, "minzoom": 12.5, "filter": [">=", ["to-number", ["get", "pop"]], 0], "paint": {"circle-radius": ["+", ["interpolate", ["linear"], ["sqrt", ["max", ["get", "pop"], 1]], 1, 1.7888543819998317, 3463.9650691079437, 23.25510696599781], 6], "circle-color": "#ffffff", "circle-opacity": 0.015, "circle-stroke-width": 0, "circle-stroke-color": "#000000", "circle-stroke-opacity": 1.0}, "source-layer": "settlements"}], "locale": "ru-RU", "hash_position": true, "style_url": "https://tiles.openfreemap.org/styles/dark", "custom_attribution": "© <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">OpenStreetMap</a> © <a href=\"https://openfreemap.org/\" target=\"_blank\">OpenFreeMap</a> | <a href=\"https://github.com/greadr71/LLMaps\" target=\"_blank\">LLMaps</a>", "components": [{"type": "popup", "fields": ["name", "light_pct"], "field_labels": {"name": "Населённый пункт", "light_pct": "Освещённость, %"}, "template": null, "fields_by_layer": {}, "trigger": "click"}, {"type": "controls", "zoom": true, "scale": true, "fullscreen": true, "hash": true}], "embedded": true, "use_compression": true, "lazy_init": false, "max_active_maps": 8, "map_instance_count": 1, "sources": {"settlements": {"id": "settlements", "type": "vector", "promoteId": {"settlements": "oktmo"}, "tiles": ["data/tiles/{z}/{x}/{y}.pbf"], "minzoom": 0, "maxzoom": 10, "bounds": [-179.478314, 41.289188, 179.258312, 73.508073]}}, "visibility_optimization_source_ids": [], "embedded_sources": {}}
     </script>
-    <script src="https://unpkg.com/pmtiles@3.2.0/dist/pmtiles.js"></script>
-<script>/* MapLibre pmtiles:// protocol (must run after maplibre-gl + pmtiles.js, before map init). */
-(function () {
-  function pmtilesPath() {
-    // Keep the archive URL relative. MapLibre 5 normalizes a nested absolute URL
-    // such as pmtiles://http://... into the invalid http//... form.
-    return "data/settlements.pmtiles";
-  }
-
-  window.russiaRegisterPmtilesProtocol = function russiaRegisterPmtilesProtocol() {
-    if (!window.maplibregl || !window.pmtiles || window.__russiaPmtilesReady) return false;
-    const protocol = new pmtiles.Protocol();
-    maplibregl.addProtocol("pmtiles", protocol.tile);
-    protocol.add(new pmtiles.PMTiles(pmtilesPath()));
-    window.__russiaPmtilesReady = true;
-    return true;
-  };
-
-  window.russiaPatchPmtilesSourceConfig = function russiaPatchPmtilesSourceConfig() {
-    const el = document.getElementById("llmaps-config");
-    if (!el) return;
-    let cfg;
-    try {
-      cfg = JSON.parse(el.textContent);
-    } catch (e) {
-      return;
-    }
-    const src = cfg.sources && cfg.sources.settlements;
-    if (!src || src.type !== "vector") return;
-    delete src.tiles;
-    delete src.tiles_url;
-    src.url = "pmtiles://" + pmtilesPath();
-    el.textContent = JSON.stringify(cfg);
-  };
-})();
-</script>
-<script>russiaPatchPmtilesSourceConfig();</script>
-<script src="https://unpkg.com/maplibre-gl@5.16.0/dist/maplibre-gl.js"></script>
-<script>russiaRegisterPmtilesProtocol();</script>
-
+    <script src="https://unpkg.com/maplibre-gl@5.16.0/dist/maplibre-gl.js"></script>
     
     
     
@@ -1139,7 +1055,7 @@ body {
     <script src="https://unpkg.com/pbf@3.2.1/dist/pbf.js"></script>
     <script src="https://unpkg.com/geobuf@3.0.2/dist/geobuf.js"></script>
     
-    <script>window.llmapsData = {"meta": {"pop_max": 1633595.0, "ring_min_zoom": 7.2, "source_layer": "settlements", "vector_tiles": true}};</script>
+    <script>window.llmapsData = {"meta": {"pop_max": 11999054.0, "ring_min_zoom": 7.2, "source_layer": "settlements", "vector_tiles": true}};</script>
     <script>
       function readConfig() {
         const el = document.getElementById("llmaps-config");
@@ -1679,6 +1595,8 @@ body {
         }
 
         const map = new maplibregl.Map(mapOptions);
+        // Default globe framing: place Russia slightly lower in the hero gap.
+        if (!window.location.hash) map.setCenter([90, 66]);
 
         // The landing is a scroll story: wheel and trackpad gestures move the
         // page to the research instead of being trapped by map zoom.
@@ -1745,16 +1663,17 @@ body {
         // Single attribution control: style/sources + custom LLMaps label.
         if (typeof maplibregl.AttributionControl === "function") {
           const customAttr = config.custom_attribution || '© LLMaps';
-          map.addControl(new maplibregl.AttributionControl({
+          const attributionControl = new maplibregl.AttributionControl({
             customAttribution: customAttr,
             compact: true
-          }), "bottom-right");
-          requestAnimationFrame(function() {
-            const attrib = map.getContainer().querySelector('.maplibregl-ctrl-attrib');
-            if (!attrib) return;
-            const button = attrib.querySelector('.maplibregl-ctrl-attrib-button');
-            if (button && button.getAttribute('aria-expanded') === 'true') button.click();
-            attrib.classList.remove('maplibregl-ctrl-attrib-show');
+          });
+          map.addControl(attributionControl, "bottom-right");
+          window.requestAnimationFrame(function() {
+            const attribution = map.getContainer().querySelector(".maplibregl-ctrl-attrib");
+            if (!attribution) return;
+            const button = attribution.querySelector(".maplibregl-ctrl-attrib-button");
+            if (button && button.getAttribute("aria-expanded") === "true") button.click();
+            attribution.classList.remove("maplibregl-compact-show", "maplibregl-ctrl-attrib-show");
           });
         }
         if (useHash) enableMapHashSync(map);
@@ -1919,6 +1838,9 @@ body {
       function destroySingleMap(map) {
         if (!map) return;
         try {
+          if (typeof map._removeLandingScrollGate === "function") {
+            map._removeLandingScrollGate();
+          }
           if (typeof map.remove === "function") map.remove();
         } catch (e) {
           if (typeof console !== "undefined" && console.warn) console.warn("LLMaps: destroySingleMap", e);
@@ -2162,9 +2084,7 @@ body {
             const props = feature.properties || {};
             const name = formatValue(props.name, "name");
             const light = formatValue(props.light_pct, "light_pct");
-            const litKm = formatValue(props.lit_km, "lit_km") || "—";
-            const totalKm = formatValue(props.total_km, "total_km") || "—";
-            return "<div class=\"settlement-popup\"><p class=\"settlement-popup__name\">" + name + "</p><p class=\"settlement-popup__value\">" + light + "<span>%</span></p><p class=\"settlement-popup__km\"><span>" + litKm + "</span>/<span class=\"settlement-popup__km-total\">" + totalKm + "</span> км</p></div>";
+            return "<div class=\"settlement-popup\"><p class=\"settlement-popup__name\">" + name + "</p><p class=\"settlement-popup__value\">" + light + "<span>%</span></p></div>";
           }
 
           function lngLat(feature) {
@@ -3006,12 +2926,117 @@ body {
           MAP_CONFIG.embedded_sources,
           { hashSync: isHashPositionEnabled(MAP_CONFIG) }
         );
+        root.classList.remove("map-ready");
+        const revealInteractiveMap = function() {
+          root.classList.add("map-ready");
+        };
+        map.once("idle", revealInteractiveMap);
+        window.setTimeout(revealInteractiveMap, 10000);
+        setupLandingMapScroll(map, root);
+        setupGlobeIntro(map, MAP_CONFIG);
         window.llmaps_map = map;
         window.llmaps_maps = [map];
         if (visibilityIds.length && typeof initVisibilityOptimization === "function")
           initVisibilityOptimization(map, visibilityIds);
         addComponents(MAP_CONFIG, map);
         return map;
+      }
+
+      function setupGlobeIntro(map, config) {
+        if (!map || map._globeIntroReady) return;
+        map._globeIntroReady = true;
+
+        const targetCenter = config.center || [90, 60];
+        const targetZoom = config.zoom ?? 1.2;
+        const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        const runIntro = function() {
+          if (map._globeIntroPlayed) return;
+          map._globeIntroPlayed = true;
+
+          if (reduceMotion) {
+            map.jumpTo({ center: targetCenter, zoom: targetZoom, bearing: 0, pitch: 0 });
+            return;
+          }
+
+          map.jumpTo({ center: [-48, 34], zoom: 0.7, bearing: -10, pitch: 0 });
+          window.setTimeout(function() {
+            if (!map || typeof map.flyTo !== "function") return;
+            map.flyTo({
+              center: targetCenter,
+              zoom: targetZoom,
+              bearing: 0,
+              pitch: 0,
+              duration: 3400,
+              curve: 1.15,
+              easing: function(t) { return 1 - Math.pow(1 - t, 3); },
+              essential: true
+            });
+          }, 180);
+        };
+
+        if (typeof map.loaded === "function" && map.loaded()) {
+          runIntro();
+        } else {
+          map.once("load", runIntro);
+        }
+      }
+
+      function setupLandingMapScroll(map, root) {
+        if (!map || !root || root.dataset.scrollGateReady === "true") return;
+        root.dataset.scrollGateReady = "true";
+
+        if (map.scrollZoom && typeof map.scrollZoom.enable === "function") {
+          map.scrollZoom.enable();
+        }
+
+        const prompt = document.createElement("button");
+        prompt.className = "map-scroll-exit";
+        prompt.type = "button";
+        prompt.setAttribute("aria-label", "Перейти к исследованию");
+        prompt.innerHTML = "<span>К исследованию</span><b>↓</b>";
+        root.appendChild(prompt);
+
+        prompt.addEventListener("click", function() {
+          const target = document.getElementById("canvas");
+          if (!target) return;
+          const top = target.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({ top: Math.max(0, top - 12), behavior: "smooth" });
+        });
+
+        const isExitZone = function(clientY) {
+          const rect = root.getBoundingClientRect();
+          const exitHeight = Math.max(140, rect.height * 0.24);
+          return clientY >= rect.bottom - exitHeight;
+        };
+
+        const handlePointerMove = function(event) {
+          root.classList.toggle("is-scroll-exit", isExitZone(event.clientY));
+        };
+
+        const handlePointerLeave = function() {
+          root.classList.remove("is-scroll-exit");
+        };
+
+        const handleWheel = function(event) {
+          if (event.deltaY > 0 && isExitZone(event.clientY)) {
+            event.stopImmediatePropagation();
+            root.classList.add("is-scroll-exit");
+          }
+        };
+
+        root.addEventListener("mousemove", handlePointerMove, { passive: true });
+        root.addEventListener("mouseleave", handlePointerLeave, { passive: true });
+        root.addEventListener("wheel", handleWheel, { capture: true, passive: true });
+
+        map._removeLandingScrollGate = function() {
+          root.removeEventListener("mousemove", handlePointerMove);
+          root.removeEventListener("mouseleave", handlePointerLeave);
+          root.removeEventListener("wheel", handleWheel, { capture: true });
+          prompt.remove();
+          root.classList.remove("is-scroll-exit");
+          delete root.dataset.scrollGateReady;
+        };
       }
 
       function initMap() {
@@ -3198,10 +3223,7 @@ window.russiaMinPopForZoom = function russiaMinPopForZoom(z) {
   function hitLayerIds(map) {
     return map
       .getStyle()
-      .layers.filter((l) => l.id && (l.id.startsWith("settlements-hit-") ||
-        l.id === "approved-name-conflicts-hit" || l.id === "census-verified-conflicts-hit" ||
-        l.id === "yandex-name-region-matches-hit" ||
-        l.id === "external-regional-sevastopol-hit"))
+      .layers.filter((l) => l.id && l.id.startsWith("settlements-hit-"))
       .map((l) => l.id);
   }
 
@@ -3308,8 +3330,7 @@ window.russiaMinPopForZoom = function russiaMinPopForZoom(z) {
           const f = feats[i];
           const props = f.properties || {};
           const pop = Number(props.pop) || 0;
-          // Keep zero/unknown-population settlements as minimum-size rings.
-          if (pop > 0 && pop < minPop) continue;
+          if (pop < minPop) continue;
           const coords = f.geometry.type === "Point" ? f.geometry.coordinates : null;
           if (!coords) continue;
           const p = map.project(coords);
@@ -3528,5 +3549,6 @@ window.russiaMinPopForZoom = function russiaMinPopForZoom(z) {
   }
 })();
 </script>
+    <script src="hero-search.js?v=3"></script>
   </body>
 </html>
