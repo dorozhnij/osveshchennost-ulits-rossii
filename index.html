@@ -1729,7 +1729,7 @@ body {
                 type: "FeatureCollection",
                 features: [{
                   type: "Feature",
-                  geometry: { type: "Point", coordinates: [33.525, 44.605] },
+                  geometry: { type: "Point", coordinates: [33.525135, 44.616495] },
                   properties: { oktmo: "regional-sevastopol", name: "Севастополь", pop: 547820,
                     light_pct: 100, lit_km: 1235.0, total_km: 853.6 }
                 }]
@@ -1740,7 +1740,7 @@ body {
                 const p = ev.features?.[0]?.properties || {};
                 const n = (value) => new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1 }).format(Number(value));
                 new maplibregl.Popup({ anchor: "bottom", offset: [0, -12] }).setLngLat(ev.lngLat).setHTML(
-                  `<div class="settlement-popup"><p class="settlement-popup__name">${p.name}</p><p class="settlement-popup__value">${n(p.light_pct)}<span>%</span></p><p class="settlement-popup__km"><span>${n(p.lit_km)}</span>/<span class="settlement-popup__km-total">${n(p.total_km)}</span> км</p><p class="settlement-popup__note">Данные уточняются</p></div>`
+                  `<div class="settlement-popup"><p class="settlement-popup__name">${p.name}</p><p class="settlement-popup__value">${n(p.light_pct)}<span>%</span></p><p class="settlement-popup__km"><span>${n(p.lit_km)}</span>/<span class="settlement-popup__km-total">${n(p.total_km)}</span> км</p><p class="settlement-popup__note">Километраж Росстата расходится: освещённая длина больше общей. Данные уточняются.</p></div>`
                 ).addTo(map);
               };
               for (const id of sevasLayers) {
