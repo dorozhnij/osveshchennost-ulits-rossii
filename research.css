@@ -806,6 +806,7 @@ body.is-embedded #settlements {
 }
 
 /* The settlement-size chart is a standalone visual; keep it free of divider bars. */
+.compact-chart .chart,
 #settlements .chart {
   border-block: 0;
 }
