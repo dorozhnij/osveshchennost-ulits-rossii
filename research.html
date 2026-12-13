@@ -3,13 +3,38 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Исследование обеспеченности освещением российских городов и населённых пунктов с разделением собственных расчётов, статистики Росстата и академических источников." />
-    <title>Россия после заката: исследование освещения</title>
+    <meta name="description" content="Исследование освещённости улиц в 62 420 населённых пунктах России. Рейтинги городов-миллионников и регионов, данные Росстата и ЕМИСС за 2025 год." />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://urbanica-ranking.ru/research/osveshchennost-ulits-rossii/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Урбаника" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="Освещённость улиц России — 62 420 населённых пунктов" />
+    <meta property="og:description" content="Рейтинги городов-миллионников и регионов, карта и методология исследования освещённости улиц." />
+    <meta property="og:url" content="https://urbanica-ranking.ru/research/osveshchennost-ulits-rossii/" />
+    <meta property="og:image" content="https://urbanica-ranking.ru/research/osveshchennost-ulits-rossii/preview_russia.png" />
+    <meta property="og:image:alt" content="Карта освещённости улиц России" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Освещённость улиц России — 62 420 населённых пунктов" />
+    <meta name="twitter:description" content="Рейтинги городов и регионов, карта и методология исследования." />
+    <meta name="twitter:image" content="https://urbanica-ranking.ru/research/osveshchennost-ulits-rossii/preview_russia.png" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"Report","headline":"Освещённость улиц России — 62 420 населённых пунктов","description":"Исследование освещённости улиц российских населённых пунктов по данным Росстата и ЕМИСС за 2025 год.","url":"https://urbanica-ranking.ru/research/osveshchennost-ulits-rossii/","inLanguage":"ru-RU","dateModified":"2026-12-13","author":{"@type":"Organization","name":"ИТП «Урбаника»","url":"https://www.urbanica.spb.ru/"},"publisher":{"@type":"Organization","name":"ИТП «Урбаника»","url":"https://www.urbanica.spb.ru/"},"about":{"@type":"Dataset","name":"Освещённость улиц населённых пунктов России","temporalCoverage":"2025","spatialCoverage":{"@type":"Country","name":"Россия"}}}
+    </script>
+    <script>
+      if (new URLSearchParams(location.search).has("embed")) {
+        const robots = document.createElement("meta");
+        robots.name = "robots";
+        robots.content = "noindex,follow";
+        document.head.append(robots);
+      }
+    </script>
+    <title>Освещённость улиц России — 62 420 населённых пунктов | Урбаника</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet" />
-    <link href="research.css?v=18" rel="stylesheet" />
-    <script src="research.js?v=2" defer></script>
+    <link href="research.css?v=20" rel="stylesheet" />
+    <script src="research.js?v=3" defer></script>
   </head>
   <body>
     <script>if (new URLSearchParams(location.search).has("embed")) document.body.classList.add("is-embedded");</script>
@@ -29,13 +54,14 @@
     <main id="main">
       <section class="research-intro" aria-label="О проекте">
         <div class="container">
+          <h1 id="research-title">Освещённость улиц России</h1>
           <p>Компания «Урбаника» исследовала освещённость улиц в населённых пунктах России. Мы сопоставили общую протяжённость улиц с длиной освещённых участков и рассчитали долю освещённой уличной сети для каждого населённого пункта.</p>
         </div>
       </section>
 
       <section class="key-findings" aria-labelledby="key-findings-title">
         <div class="container">
-          <h2 id="key-findings-title">Четыре главных вывода</h2>
+          <h2 id="key-findings-title">Пять главных выводов</h2>
           <ol class="key-findings__list">
             <li>
               <h3>Треть уличной сети в исследованных населённых пунктах России остаётся без освещения</h3>
@@ -51,7 +77,11 @@
             </li>
             <li>
               <h3>Разрыв между регионами-лидерами и аутсайдерами достиг 73 процентных пунктов</h3>
-              <p>Ненецкий автономный округ и Севастополь лидируют с показателем 100%, Москва — 98,3%, Республика Алтай и Калужская область — по 96,2%. В конце списка находятся Чеченская Республика с 27%, Ингушетия с 27,2%, Алтайский край с 31%, Забайкальский край с 32,2% и Карачаево-Черкесская Республика с 35,2%. Данные за 2025 год.</p>
+              <p>В каждом регионе суммирована протяжённость освещённых улиц и разделена на суммарную протяжённость уличной сети. С учётом региональных показателей Росстата лидируют Севастополь — 100%<sup>*</sup>, Ненецкий автономный округ — 100% и Санкт-Петербург — 99,3%<sup>*</sup>. В конце списка находятся Чеченская Республика с 27%, Ингушетия с 27,2%, Алтайский край с 31%, Забайкальский край с 32,2% и Карачаево-Черкесская Республика с 35,2%. Данные за 2025 год.</p>
+            </li>
+            <li>
+              <h3>Доля освещённой уличной сети выросла на 2,6 процентного пункта</h3>
+              <p>По сопоставимым данным 81 региона за 2020–2025 годы доля освещённых улиц увеличилась с 71,05% до 73,66% — на 2,6 процентного пункта.</p>
             </li>
           </ol>
         </div>
@@ -60,8 +90,7 @@
       <section class="million-ranking" aria-labelledby="million-ranking-title">
         <div class="container">
           <div class="million-ranking__head">
-            <h1 id="million-ranking-title">Рейтинг городов-миллионников</h1>
-            <p class="million-ranking__subtitle">Доля освещённых улиц, %</p>
+            <h2 id="million-ranking-title">Рейтинг городов-миллионников</h2>
           </div>
           <ol class="million-ranking__list">
             <li><b>1</b><span>Уфа</span><i style="--score:100%"></i><strong>100%</strong></li>
@@ -118,15 +147,16 @@
               <article>
                 <h3>Лидеры</h3>
                 <ol>
-                  <li><span>Ненецкий АО</span><b>100%</b></li>
-                  <li><span>Севастополь</span><b>100%</b></li>
+                  <li><span>Севастополь<sup>*</sup></span><b>100%</b></li>
+                  <li><span>Ненецкий автономный округ</span><b>100%</b></li>
+                  <li><span>Санкт-Петербург<sup>*</sup></span><b>99,3%</b></li>
                   <li><span>Москва</span><b>98,3%</b></li>
                   <li><span>Республика Алтай</span><b>96,2%</b></li>
                   <li><span>Калужская область</span><b>96,2%</b></li>
                 </ol>
               </article>
               <article>
-                <h3>Аутсайдеры</h3>
+                <h3>Отстающие</h3>
                 <ol>
                   <li><span>Чеченская Республика</span><b>27%</b></li>
                   <li><span>Республика Ингушетия</span><b>27,2%</b></li>
@@ -137,6 +167,7 @@
               </article>
             </div>
           </div>
+          <p class="region-note"><sup>*</sup> Санкт-Петербург и Севастополь — региональные показатели Росстата за 2025 год. Километраж Севастополя во всплывающем окне показан по отдельным показателям протяжённости Росстата.</p>
           <p class="contrast-note">Освещённость распределена по территории страны очень неравномерно. Например, в Республике Алтай освещено 96,2% уличной сети, а в соседнем Алтайском крае — 31%.</p>
         </div>
       </section>
@@ -145,7 +176,7 @@
         <div class="container methodology-brief__grid">
           <h2 id="methodology-brief-title">Как мы считали</h2>
           <div>
-            <p>Общую и освещённую протяжённость улиц мы взяли из базы показателей муниципальных образований Росстата «Статистика населённых пунктов». Доля освещённости равна освещённой протяжённости, делённой на общую.</p>
+            <p>Агрегированную протяжённость улиц и освещённых участков мы взяли из показателей ЕМИСС (Федстат), опубликованных Росстатом: <a href="https://www.fedstat.ru/indicator/36703">общая протяжённость улиц, проездов и набережных</a> и <a href="https://www.fedstat.ru/indicator/36704">протяжённость освещённых частей</a>. Для населённых пунктов использовали детализацию базы Росстата «Статистика населённых пунктов». Доля освещённости равна освещённой протяжённости, делённой на общую.</p>
             <p>Для карты и группировки по численности данные Росстата были сопоставлены с координатами из <a href="https://yandex.ru/company/researches/2021/oikonyms">датасета Яндекса</a> и населением из Росстата. В анализ вошли записи с известной долей освещённости и координатами; пропуски не считались нулями.</p>
             <p><a href="https://rosstat.gov.ru/storage/mediabank/Statistika_naselen_punktov.html">Исходные данные Росстата</a></p>
           </div>
@@ -365,6 +396,29 @@
         </div>
       </section>
       -->
+
+      <section class="section expert-commentary" aria-labelledby="expert-commentary-visible-title">
+        <div class="container">
+          <figure class="expert-quote">
+            <header class="expert-quote__author">
+              <img src="assets/fedor-konkov.png" alt="Фёдор Коньков" class="expert-quote__photo">
+              <div>
+                <strong>Фёдор Коньков</strong>
+                <span>Управляющий партнёр ИТП «Урбаника»</span>
+              </div>
+            </header>
+            <blockquote>
+              <p>Фактор освещённости важен для развития территорий и повышения качества городской среды. Удельный показатель освещённых улиц — простой и понятный способ посмотреть на него на большой выборке населённых пунктов.</p>
+              <p>Почему это важно? У нас северная страна. Зимой, осенью и весной значительную часть времени у нас темно. Поэтому качество и объём освещения городов и сёл играют большую роль. Это влияет на физиологию людей, их трудоспособность, настроение и эмоции. Если упростить, то чем лучше освещён населённый пункт, тем комфортнее в нём жить.</p>
+              <p>Следующий фактор — безопасность. Доказано, что места, которые хорошо освещены, существенно менее опасны, поскольку большая часть людей, которые хотят совершить преступление, не любят делать это при свете. То же касается и людей из неблагополучных социальных групп. Конечно, здесь играет роль наличие видеокамер, но освещение первично, поскольку без него наблюдение не работает.</p>
+              <p>Мы посмотрели статистику по всем населённым пунктам страны и видим несколько интересных трендов. Чем меньше населённый пункт, тем менее он освещён. С одной стороны, это логично. С другой — такие факторы влияют в том числе и на миграцию населения. Когда человек из малого населённого пункта приезжает в большой, он видит, что город яркий, и определённый процент людей будет учитывать это при принятии решения о переезде.</p>
+              <p>Мы понимаем ограничения нашего исследования. В населённых пунктах есть другие источники освещения, но вряд ли они играют решающую роль. Наш показатель доли освещённых улиц для большинства населённых пунктов говорит о ситуации с освещённостью, комфортностью проживания и безопасностью.</p>
+              <p>Тот факт, что треть дорог и улиц в нашей стране ещё не освещена, показывает потенциал для роста.</p>
+              <p>Ничто не мешает в населённых пунктах, где есть экономическая жизнь и развивается городская среда, в том числе ориентируясь на результаты нашего исследования, говорить об увеличении доли освещённых улиц.</p>
+            </blockquote>
+          </figure>
+        </div>
+      </section>
     </main>
 
     <footer class="research-footer">

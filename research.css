@@ -120,10 +120,17 @@ main > section + section::after {
 .research-intro p {
   max-width: 42ch;
   margin: 0;
-  font-size: clamp(1.5rem, 2.4vw, 2.75rem);
+  font-size: var(--text-lg);
   font-weight: 600;
   letter-spacing: var(--tracking-display);
-  line-height: 1.12;
+  line-height: 1.4;
+}
+
+.research-intro h1 {
+  max-width: 16ch;
+  margin: 0 0 var(--space-md);
+  font-size: var(--text-display);
+  line-height: 1.05;
 }
 
 .key-findings {
@@ -178,7 +185,7 @@ main > section + section::after {
   place-items: center;
   border-radius: 50%;
   background: var(--color-accent);
-  color: var(--color-ink);
+  color: var(--color-paper);
   content: counter(finding);
   font-size: var(--text-sm);
   font-weight: 700;
@@ -205,7 +212,7 @@ main > section + section::after {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.million-ranking__head h1 {
+.million-ranking__head h2 {
   max-width: 13ch;
   margin: 0;
   font-size: var(--text-section);
@@ -798,6 +805,11 @@ body.is-embedded #settlements {
   padding-block: var(--space-xl);
 }
 
+/* The settlement-size chart is a standalone visual; keep it free of divider bars. */
+#settlements .chart {
+  border-block: 0;
+}
+
 .chart figcaption,
 .level-table caption {
   margin-block-end: var(--space-xl);
@@ -1233,6 +1245,10 @@ body.is-embedded #settlements {
 }
 
 @media (max-width: 40rem) {
+  .research-intro h1 {
+    font-size: var(--text-display-s);
+  }
+
   .research-footer__main {
     display: grid;
   }
@@ -1274,10 +1290,18 @@ body.is-embedded #settlements {
     margin-bottom: .15rem;
   }
 
+  .million-ranking__list span {
+    min-width: 0;
+    font-size: 0.94rem;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
   .million-ranking__list strong {
     grid-column: 3;
     grid-row: 2;
     align-self: center;
+    white-space: nowrap;
     font-size: 0.9rem;
     white-space: nowrap;
   }
@@ -1402,4 +1426,88 @@ body.is-embedded .hero {
 body.is-embedded .hero-stat {
   min-height: 10rem;
   padding-block: var(--space-lg);
+}
+
+.expert-quote__author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.expert-quote__photo {
+  width: 4.5rem;
+  height: 4.5rem;
+  flex: 0 0 4.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.expert-quote__author div {
+  display: grid;
+  gap: .25rem;
+}
+
+.expert-quote__author strong {
+  color: var(--color-ink);
+  font-size: var(--text-md);
+  font-weight: 800;
+}
+
+.expert-quote__author span {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.region-note {
+  margin: var(--space-lg) 0 0;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.expert-commentary {
+  padding-block: var(--section-gap-s);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+}
+
+.expert-quote {
+  max-width: 72ch;
+  margin: 0;
+  padding-left: var(--space-xl);
+  border-left: var(--rule-bar) solid var(--color-accent);
+}
+
+.expert-quote figcaption {
+  margin-bottom: var(--space-lg);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.expert-quote blockquote {
+  margin: 0;
+  color: var(--color-ink-2);
+  font-size: var(--text-md);
+  line-height: 1.6;
+}
+
+.expert-quote blockquote p {
+  margin: 0 0 var(--space-lg);
+}
+
+.expert-quote blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.expert-quote cite {
+  display: block;
+  margin-top: var(--space-xl);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-style: normal;
+  font-weight: 700;
 }
