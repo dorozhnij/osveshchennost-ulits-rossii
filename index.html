@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
-    <link href="landing.css?v=15" rel="stylesheet" />
+    <link href="landing.css?v=16" rel="stylesheet" />
 
     <link
       href="https://unpkg.com/maplibre-gl@5.16.0/dist/maplibre-gl.css"
@@ -2084,7 +2084,14 @@ body {
             const props = feature.properties || {};
             const name = formatValue(props.name, "name");
             const light = formatValue(props.light_pct, "light_pct");
-            return "<div class=\"settlement-popup\"><p class=\"settlement-popup__name\">" + name + "</p><p class=\"settlement-popup__value\">" + light + "<span>%</span></p></div>";
+            const hasKm = props.lit_km != null && props.total_km != null &&
+              props.lit_km !== "" && props.total_km !== "";
+            const km = hasKm
+              ? "<p class=\"settlement-popup__km\"><span>" + formatValue(props.lit_km, "lit_km") +
+                "</span>/<span class=\"settlement-popup__km-total\">" +
+                formatValue(props.total_km, "total_km") + "</span> км</p>"
+              : "";
+            return "<div class=\"settlement-popup\"><p class=\"settlement-popup__name\">" + name + "</p><p class=\"settlement-popup__value\">" + light + "<span>%</span></p>" + km + "</div>";
           }
 
           function lngLat(feature) {

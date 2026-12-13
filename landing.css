@@ -1080,3 +1080,20 @@ td.place-name {
     transition: none;
   }
 }
+
+.settlement-popup__km {
+  margin: 0.6rem 0 0;
+  color: var(--color-ink);
+  font-size: var(--text-md);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.settlement-popup__km > span:first-child {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.settlement-popup__km-total {
+  color: var(--color-ink-2);
+}
