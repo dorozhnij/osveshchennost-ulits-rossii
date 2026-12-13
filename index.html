@@ -1715,11 +1715,12 @@ body {
               // Reuse the original zoom tiers, population radius, colour and opacity.
               for (let i = 0; i < 3; i++) {
                 const base = map.getStyle().layers.find((layer) => layer.id === `settlements-glow-${i}`);
+                const original = (config.layers || []).find((layer) => layer.id === `settlements-glow-${i}`);
                 if (!base) continue;
                 const id = `${prefix}-glow-${i}`;
                 map.addLayer({ id, type: "circle", source: sourceId,
                   minzoom: base.minzoom, maxzoom: base.maxzoom,
-                  filter: base.filter, paint: base.paint });
+                  filter: original?.filter || base.filter, paint: base.paint });
                 ids.push(id);
               }
               // The nearly invisible hit layer remains queryable when canvas rings replace circles.
