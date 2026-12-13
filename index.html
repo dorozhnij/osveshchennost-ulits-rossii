@@ -1702,6 +1702,14 @@ body {
         map.on("load", function() {
           map._loadLayers().then(() => {
             map._layersLoaded = true;
+            const overlayPopupEvents = new WeakSet();
+            const reserveOverlayPopup = (ev) => {
+              const original = ev.originalEvent;
+              if (!original) return true;
+              if (overlayPopupEvents.has(original)) return false;
+              overlayPopupEvents.add(original);
+              return true;
+            };
             const addSettlementPresentation = (sourceId, prefix) => {
               const ids = [];
               // Reuse the original zoom tiers, population radius, colour and opacity.
@@ -1737,6 +1745,7 @@ body {
               map.addSource("external-regional-sevastopol", { type: "geojson", data: sevas });
               const sevasLayers = addSettlementPresentation("external-regional-sevastopol", "external-regional-sevastopol");
               const showSevasPopup = (ev) => {
+                if (!reserveOverlayPopup(ev)) return;
                 const p = ev.features?.[0]?.properties || {};
                 const n = (value) => new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1 }).format(Number(value));
                 new maplibregl.Popup({ anchor: "bottom", offset: [0, -12] }).setLngLat(ev.lngLat).setHTML(
@@ -1765,6 +1774,7 @@ body {
                 map.addSource("approved-name-conflicts", { type: "geojson", data: approved });
                 const approvedLayers = addSettlementPresentation("approved-name-conflicts", "approved-name-conflicts");
                 const showApprovedPopup = (ev) => {
+                if (!reserveOverlayPopup(ev)) return;
                   const p = ev.features?.[0]?.properties || {};
                   const n = (value) => new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 }).format(Number(value));
                   new maplibregl.Popup({ anchor: "bottom", offset: [0, -10] }).setLngLat(ev.lngLat).setHTML(
@@ -1793,6 +1803,7 @@ body {
                 map.addSource("census-verified-conflicts", { type: "geojson", data: confirmed });
                 const confirmedLayers = addSettlementPresentation("census-verified-conflicts", "census-verified-conflicts");
                 const showConfirmedPopup = (ev) => {
+                if (!reserveOverlayPopup(ev)) return;
                   const p = ev.features?.[0]?.properties || {};
                   const n = (value) => new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 }).format(Number(value));
                   new maplibregl.Popup({ anchor: "bottom", offset: [0, -10] }).setLngLat(ev.lngLat).setHTML(
@@ -1812,6 +1823,7 @@ body {
                 map.addSource("yandex-name-region-matches", { type: "geojson", data: matches });
                 const matchLayers = addSettlementPresentation("yandex-name-region-matches", "yandex-name-region-matches");
                 const showMatchPopup = (ev) => {
+                if (!reserveOverlayPopup(ev)) return;
                   const p = ev.features?.[0]?.properties || {};
                   const n = (value) => new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 }).format(Number(value));
                   new maplibregl.Popup({ anchor: "bottom", offset: [0, -10] }).setLngLat(ev.lngLat).setHTML(
@@ -2183,6 +2195,14 @@ body {
                 }
                 _hlSet(m, null);
                 selectedFeature = null;
+                const overlayPrefixes = ["external-regional-sevastopol-",
+                  "approved-name-conflicts-", "census-verified-conflicts-",
+                  "yandex-name-region-matches-"];
+                const overlayLayers = m.getStyle().layers
+                  .filter(layer => overlayPrefixes.some(prefix => layer.id.startsWith(prefix)))
+                  .map(layer => layer.id);
+                if (overlayLayers.length && m.queryRenderedFeatures(ev.point,
+                    { layers: overlayLayers }).length) return;
                 if (!popupLayerIds.length) return;
                 var features = m.queryRenderedFeatures(ev.point, { layers: popupLayerIds });
                 if (!features.length) return;
