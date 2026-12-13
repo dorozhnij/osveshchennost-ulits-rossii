@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
-    <link href="landing.css?v=14" rel="stylesheet" />
+    <link href="landing.css?v=15" rel="stylesheet" />
 
     <link
       href="https://unpkg.com/maplibre-gl@5.16.0/dist/maplibre-gl.css"
@@ -891,7 +891,7 @@ body {
         </section>
 
         <section class="canvas-section" id="canvas" aria-label="Исследование освещённости">
-          <iframe class="research-canvas" src="research.html?embed=1&amp;v=editorial-cleanup" title="Исследование освещённости российских населённых пунктов" loading="eager"></iframe>
+          <iframe class="research-canvas" src="research.html?embed=1&amp;v=mobile-compact" title="Исследование освещённости российских населённых пунктов" loading="eager"></iframe>
         </section>
 
         <main id="main-content">
@@ -1663,16 +1663,17 @@ body {
         // Single attribution control: style/sources + custom LLMaps label.
         if (typeof maplibregl.AttributionControl === "function") {
           const customAttr = config.custom_attribution || '© LLMaps';
-          map.addControl(new maplibregl.AttributionControl({
+          const attributionControl = new maplibregl.AttributionControl({
             customAttribution: customAttr,
             compact: true
-          }), "bottom-right");
-          requestAnimationFrame(function() {
-            const attrib = map.getContainer().querySelector('.maplibregl-ctrl-attrib');
-            if (!attrib) return;
-            const button = attrib.querySelector('.maplibregl-ctrl-attrib-button');
-            if (button && button.getAttribute('aria-expanded') === 'true') button.click();
-            attrib.classList.remove('maplibregl-ctrl-attrib-show');
+          });
+          map.addControl(attributionControl, "bottom-right");
+          window.requestAnimationFrame(function() {
+            const attribution = map.getContainer().querySelector(".maplibregl-ctrl-attrib");
+            if (!attribution) return;
+            const button = attribution.querySelector(".maplibregl-ctrl-attrib-button");
+            if (button && button.getAttribute("aria-expanded") === "true") button.click();
+            attribution.classList.remove("maplibregl-compact-show", "maplibregl-ctrl-attrib-show");
           });
         }
         if (useHash) enableMapHashSync(map);
